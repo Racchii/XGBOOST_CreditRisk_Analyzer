@@ -1,16 +1,43 @@
-# React + Vite
+Intern ID- CITS2218
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# XGBoost Credit Risk Assessment Dashboard
 
-Currently, two official plugins are available:
+An interactive dashboard for credit risk assessment powered by an XGBoost machine learning model.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Structure
+- `frontend/`: React + Vite frontend application.
+- `server.py`: Flask API for training models and handling data uploads.
+- `train_model.py`: Python script to train the XGBoost classifier.
 
-## React Compiler
+## Quick Start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Start the Backend API
+You will need Python installed. Open a terminal in the project root:
 
-## Expanding the ESLint configuration
+```bash
+# Install required Python packages
+python -m pip install flask flask-cors xgboost pandas scikit-learn numpy
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+# Start the Flask server
+python server.py
+```
+The server will run on `http://localhost:5000`.
+
+### 2. Start the Frontend Dashboard
+You will need Node.js installed. Open a new terminal and navigate to the frontend folder:
+
+```bash
+cd frontend
+
+# Install Node dependencies
+npm install
+
+# Start the Vite development server
+npm run dev
+```
+Click the local link shown in your terminal (usually `http://localhost:5173`) to view the dashboard.
+
+## Features
+- **Custom Dataset Upload:** Train the XGBoost model on your own CSV data directly from the browser UI.
+- **Explainable AI:** Dynamic SHAP waterfall charts to explain credit decisions.
+- **Interactive Decision Trees:** Visual exploration of the trained XGBoost trees.
